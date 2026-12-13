@@ -54,4 +54,26 @@
         @test isapprox(ls_covariance(X, 2.0 * I(5); S = 4), 2.5 .* inv(X' * X))
         @test isapprox(ls_sensitivity(X), -(inv(X' * X) * X'))
     end
+
+    @testset "AGS sensitivity" begin
+        G = [1.0 0.5; 0.2 2.0; 1.0 1.0]; w = [4.0, 1.0, 0.25]
+        Λ = ags_sensitivity(G, Diagonal(w))
+        @test isapprox(Λ, -(inv(G' * Diagonal(w) * G) * G' * Diagonal(w)))
+        @test isapprox(Λ, ls_sensitivity(sqrt.(w) .* G) * Diagonal(sqrt.(w)))   # the weighted-residual form
+        @test isapprox(Λ * G, -I(2))                                             # moving the moments along G moves the estimate one-for-one
+        @test isapprox(ags_sensitivity(G[1:2, :], I(2)), -inv(G[1:2, :]))       # just identified: −G⁻¹
+        # standardised: a perturbation of one standard error in every moment the estimate leans on
+        Σ = Diagonal([0.1, 0.2, 0.3]); Λs = ags_sensitivity(G, Diagonal(w); Σ = Σ)
+        V = Λ * Σ * Λ'
+        @test isapprox(Λs[1, 2], Λ[1, 2] * sqrt(0.2) / sqrt(V[1, 1]))
+        # from the solver: residuals √w (G x − d), so its Jacobian divided by √w is G
+        d = [1.0, 2.0, 0.5]
+        r(x) = sqrt.(w) .* (G * x .- d)
+        st = BatchLM([0.0, 0.0], [0.5, 0.5]; batch = 4)
+        for _ in 1:50
+            converged(st) && break
+            X = ask(st); tell!(st, X, reduce(vcat, (r(X[k, :])' for k in 1:size(X, 1))))
+        end
+        @test isapprox(ags_sensitivity(st, w), Λ; atol = 1e-6)
+    end
 end

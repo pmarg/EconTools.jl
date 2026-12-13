@@ -239,3 +239,28 @@ function ls_covariance(J::AbstractMatrix, Σ::AbstractMatrix; S::Real = Inf)
     A = (J' * J) \ J'
     return (1 + 1 / S) .* (A * Σ * A')
 end
+
+"""
+    ags_sensitivity(G, W; Σ = nothing) -> Matrix
+    ags_sensitivity(st::BatchLM, w; Σ = nothing) -> Matrix
+
+Sensitivity of a minimum-distance estimate to its moments (Andrews, Gentzkow and Shapiro 2017, QJE), in moment units:
+Λ = −(G'WG)⁻¹G'W (n × m), with `G` the Jacobian of the model moments (m × n) and `W` the weighting matrix. Column j is
+the first-order change in the estimate when moment j is perturbed by one unit, so Λ a is the asymptotic bias from a
+misspecification that shifts the moments by a.
+
+With the covariance `Σ` of the data moments, the standardised matrix: Λ̃ᵢⱼ = Λᵢⱼ √Σⱼⱼ / √Vᵢᵢ, V = ΛΣΛ' (the estimate's
+covariance without simulation error), the change in parameter i, in its standard errors, from a one-standard-error
+change in moment j.
+
+From a `BatchLM` whose residuals are `√w .* (model − data)` (diagonal weights `w`): G = J ./ √w with J the residual
+Jacobian at the best point, and W = Diagonal(w).
+"""
+function ags_sensitivity(G::AbstractMatrix, W::AbstractMatrix; Σ = nothing)
+    Λ = -((G' * W * G) \ (G' * W))
+    Σ === nothing && return Λ
+    V = Λ * Σ * Λ'
+    return Λ .* sqrt.(diag(Σ))' ./ sqrt.(diag(V))
+end
+ags_sensitivity(st::BatchLM, w::AbstractVector; Σ = nothing) =
+    ags_sensitivity(jacobian(st) ./ sqrt.(w), Diagonal(w); Σ = Σ)

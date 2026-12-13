@@ -102,7 +102,7 @@ export AbstractParameter,
        show
 
 ## Estimation
-export BatchLM, ask, tell!, converged, best, jacobian, save_state, load_state, ls_sensitivity, ls_covariance
+export BatchLM, ask, tell!, converged, best, jacobian, save_state, load_state, ls_sensitivity, ls_covariance, ags_sensitivity
 
 ## Literate rendering
 export literate_render, literate_render_batch, literate_render_master
