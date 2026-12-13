@@ -14,4 +14,5 @@ using PGFPlotsX
     include("test_statistics_dispatch.jl")
     include("test_plotting.jl")
     include("test_latex_output.jl")
+    include("test_batch_lm.jl")
 end

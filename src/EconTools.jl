@@ -9,6 +9,8 @@ A collection of reusable utilities for applied economics research, including:
 - **R integration**: ensure_r_packages for RCall workflows
 - **Performance profiling**: TimerOutputs integration
 - **Literate rendering**: literate_render for one-command PDF generation from .jl scripts
+- **Estimation**: BatchLM, a batch Levenberg-Marquardt (ask/tell, resumable) for simulated estimators, with sandwich
+  covariance and sensitivity
 
 # Dependencies
 - Core: DataFrames, Statistics, StatsBase, CategoricalArrays
@@ -54,6 +56,9 @@ __init__() = add_pgfplots_preamble()
 ## Literate rendering
 include(joinpath("renderer", "literate_render.jl"))
 
+## Estimation: batch Levenberg-Marquardt for simulated estimators (ask/tell, resumable)
+include(joinpath("estimation", "batch_lm.jl"))
+
 
 ## ============================================================================
 ## EXPORTS
@@ -95,6 +100,9 @@ export AbstractParameter,
        set,
        ←,
        show
+
+## Estimation
+export BatchLM, ask, tell!, converged, best, jacobian, save_state, load_state, ls_sensitivity, ls_covariance
 
 ## Literate rendering
 export literate_render, literate_render_batch, literate_render_master

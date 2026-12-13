@@ -2,7 +2,7 @@
 
 julia_version = "1.12.5"
 manifest_format = "2.0"
-project_hash = "c6c482c020e59afbfe72c1decbb8e083c6aa75a2"
+project_hash = "8c7c3d7b88a7b1bb50231a0574412dba5bb185c2"
 
 [[deps.Accessors]]
 deps = ["CompositionsBase", "ConstructionBase", "Dates", "InverseFunctions", "MacroTools"]
@@ -229,7 +229,7 @@ version = "1.4.1"
 deps = ["CSV", "CategoricalArrays", "DataFrames", "Distributions", "LinearAlgebra", "Literate", "PGFPlotsX", "Parameters", "Printf", "Random", "StableRNGs", "Statistics", "StatsBase", "StatsFuns"]
 path = "."
 uuid = "64fa5d70-d699-11e8-15b1-b5d2f9a37380"
-version = "2.5.1"
+version = "2.6.0"
 
 [[deps.FileWatching]]
 uuid = "7b1f6079-737a-58dc-b8bc-7a2ca5c1b5ee"
