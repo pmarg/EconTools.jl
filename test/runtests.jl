@@ -15,4 +15,5 @@ using PGFPlotsX
     include("test_plotting.jl")
     include("test_latex_output.jl")
     include("test_batch_lm.jl")
+    include("test_workflow.jl")
 end
