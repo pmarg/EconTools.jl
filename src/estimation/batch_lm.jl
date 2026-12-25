@@ -212,12 +212,18 @@ evaluated point.
 jacobian(st::BatchLM) = (st.stage == :start ? zeros(length(st.rc), length(st.zc)) : fit_jacobian(st)) ./ st.h'
 
 """
-    save_state(path, st::BatchLM) / load_state(path) -> BatchLM
+    save_state(path, st) / load_state(path)
 
-Serialise the solver (every evaluated point included) so that an estimation can stop and resume across jobs.
+Serialise a solver (`BatchLM` or `BatchFixedPoint`, every evaluated point included) so that a computation can stop and
+resume across jobs; `load_state` returns the solver saved at `path`. The file is read back by the same Julia and
+EconTools versions (Serialization), so keep the state with the estimation's folder, not as an archive.
 """
 save_state(path::AbstractString, st::BatchLM) = (serialize(path, st); path)
-load_state(path::AbstractString) = deserialize(path)::BatchLM
+function load_state(path::AbstractString)
+    st = deserialize(path)
+    st isa Union{BatchLM,BatchFixedPoint} || error("load_state: $path does not hold a BatchLM or BatchFixedPoint")
+    return st
+end
 
 """
     ls_sensitivity(J) -> Matrix

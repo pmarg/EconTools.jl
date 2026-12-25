@@ -10,7 +10,11 @@ A collection of reusable utilities for applied economics research, including:
 - **Performance profiling**: TimerOutputs integration
 - **Literate rendering**: literate_render for one-command PDF generation from .jl scripts
 - **Estimation**: BatchLM, a batch Levenberg-Marquardt (ask/tell, resumable) for simulated estimators, with sandwich
-  covariance and sensitivity
+  covariance and sensitivity; moment tables, estimation coordinates and local response surfaces, a batch fixed-point
+  solver, consumption-equivalent welfare
+- **Survey data**: weighted means with design-based standard errors, the Rao-Wu bootstrap for moment covariances
+- **Checks**: bitwise regression tests, maximiser checks, comparison of a paper's generated numbers
+Guides with worked examples: docs/guide/ (start with docs/guide/README.md).
 
 # Dependencies
 - Core: DataFrames, Statistics, StatsBase, CategoricalArrays
@@ -59,7 +63,14 @@ include(joinpath("renderer", "literate_render.jl"))
 
 ## Estimation: batch Levenberg-Marquardt for simulated estimators (ask/tell, resumable)
 include(joinpath("estimation", "batch_lm.jl"))
+include(joinpath("estimation", "moments.jl"))
+include(joinpath("estimation", "response.jl"))
+include(joinpath("estimation", "fixed_point.jl"))
+include(joinpath("estimation", "welfare.jl"))
+include(joinpath("dataset", "survey.jl"))
+include(joinpath("dataset", "cells.jl"))
 include(joinpath("workflow", "workflow.jl"))
+include(joinpath("workflow", "checks.jl"))
 
 
 ## ============================================================================
@@ -107,6 +118,19 @@ export AbstractParameter,
 
 ## Estimation
 export BatchLM, ask, tell!, converged, best, jacobian, save_state, load_state, ls_sensitivity, ls_covariance, ags_sensitivity
+
+## Moments, coordinates and response surfaces, fixed points, welfare (v2.10; guides in docs/guide/)
+export MomentTable, attach_model, moment_residuals, moment_weights, moment_objective, moment_contributions, compare_fit
+export ParameterCoordinates, to_coords, from_coords, z_bounds, axis_design, latin_hypercube, fd_jacobian
+export LocalQuadratic, fit_local_quadratic, predict_local, minimize_local
+export BatchFixedPoint, fp_jacobian
+export cev_crra, cev
+
+## Survey moments and cell aggregation
+export survey_mean, survey_bootstrap, aggregate_cells
+
+## Checks and generated-number comparison
+export golden_digest, golden_check, check_maximizer, read_latex_macros, diff_macros
 
 ## Literate rendering
 export literate_render, literate_render_batch, literate_render_master
