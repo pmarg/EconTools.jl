@@ -21,6 +21,7 @@ the version you have. The only exceptions are blocks marked "not run" (they need
 | Measure welfare as a consumption equivalent | [welfare.md](welfare.md) | `cev_crra`, `cev` |
 | Write a paper's tables and numbers from scripts, and see what changed between versions | [paper_numbers.md](paper_numbers.md) | `latex_row`, `write_latex_rows`, `write_latex_macros`, `diff_macros` |
 | Check that a refactoring left every number unchanged; check a solver's maximum | [checks.md](checks.md) | `golden_check`, `check_maximizer` |
+| Lay out and list my jobs on the clusters: one folder per job, its purpose and state | [jobs.md](jobs.md) | `scripts/jobs.sh`, `scripts/ls.sh` |
 
 Inside Julia, every function also has its own help: type `?` and its name (`?survey_mean`), or `@doc survey_mean`.
 

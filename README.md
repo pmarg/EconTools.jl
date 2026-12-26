@@ -19,6 +19,7 @@ example that runs (the test suite runs every one of them), shows how a project p
 | [welfare.md](docs/guide/welfare.md) | consumption equivalents |
 | [paper_numbers.md](docs/guide/paper_numbers.md) | a paper's tables and numbers from scripts; what changed between versions |
 | [checks.md](docs/guide/checks.md) | bitwise regression tests; is the solver's maximum the maximum |
+| [jobs.md](docs/guide/jobs.md) | job folders on the clusters: layout, job.txt and STATUS, listing every job's state (shell scripts in `scripts/`) |
 
 Every function also has its own help in Julia: `?survey_mean`.
 

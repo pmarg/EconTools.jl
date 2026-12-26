@@ -21,5 +21,6 @@ using PGFPlotsX
     include("test_fixed_point.jl")
     include("test_survey.jl")
     include("test_checks.jl")
+    include("test_scripts.jl")
     include("test_guides.jl")
 end
