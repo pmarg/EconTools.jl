@@ -1,5 +1,7 @@
 # EconTools.jl
 
+[![CI](https://github.com/pmarg/EconTools.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/pmarg/EconTools.jl/actions/workflows/CI.yml)
+
 Reusable tools for structural and applied economics projects: estimation of expensive models on a cluster (SMM by batch
 Levenberg-Marquardt, moment tables, response surfaces, batch fixed points), survey-weighted data moments with
 design-based standard errors, welfare, grids and Markov chains, data manipulation, publication tables and figures, and

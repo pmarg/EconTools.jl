@@ -1,0 +1,28 @@
+# Runs test/runtests.jl on every push to master and every pull request (and by hand: Actions > CI > Run workflow).
+# Every dependency is in the General registry, and Manifest.toml fixes the versions, so the tests use the same packages as locally.
+name: CI
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ startsWith(github.ref, 'refs/pull/') }}
+jobs:
+  test:
+    name: Tests (Julia 1.12, Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: write # lets julia-actions/cache delete its old caches
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1.12' # the version of Manifest.toml
+      - uses: julia-actions/cache@v3
+      - uses: julia-actions/julia-buildpkg@v1
+      - uses: julia-actions/julia-runtest@v1
