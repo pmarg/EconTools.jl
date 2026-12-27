@@ -16,7 +16,7 @@ Priority order:
 2. Project.toml + Manifest.toml together (main Julia project)  
 3. Other single project markers
 
-This ensures we find the main project root (like GeneticObesitySavings) 
+This ensures we find the main project root 
 rather than stopping at subproject directories (like data/, EconTools.jl/, etc.).
 
 Returns the main project root directory or `start_path` if none found.

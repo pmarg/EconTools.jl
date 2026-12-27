@@ -2,8 +2,8 @@
 
 Several projects share each cluster's scratch, and each project runs on several clusters. A job you submitted last week
 is hard to find, and it is hard to tell whether it is still queued, running, finished or dead. EconTools ships two shell
-scripts so that every project lays out and lists its jobs the same way. The agreed layout is in
-`~/Dropbox/WorkingPapers/Clusters/JOBS.md`.
+scripts so that every project lays out and lists its jobs the same way. The layout is
+below.
 
 - `scripts/jobs.sh` (sourced) makes a job's folder and writes its two small files.
 - `scripts/ls.sh` (run) lists every job of a project with its state.

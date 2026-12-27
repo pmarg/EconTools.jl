@@ -19,7 +19,7 @@ The targets of an estimation, one row per moment.
 # Keywords
 - `keys`: the columns that identify a moment within its family, e.g. `[:edu, :age]`. Together with `moment` they
   must identify every row once.
-- `moment`: column with the family name of each moment (`"bmi"`, `"obese"`, ...).
+- `moment`: column with the family name of each moment (`"wage"`, `"employed"`, ...).
 - `data`: column with the data value.
 - `tol`: column with the tolerance: the residual of a moment is (model − data) / tol, so its weight in the objective
   is 1 / tol². A standard error of the data moment is the usual choice; a larger tolerance down-weights a moment.
@@ -31,8 +31,8 @@ is attached), in that order; the row order of `df` is kept, and it is the order 
 
 # Examples
 ```julia
-targets = DataFrame(moment = ["bmi", "bmi", "obese", "obese"], edu = ["HS", "College", "HS", "College"],
-                    data = [29.1, 27.6, 0.38, 0.27], se = [0.10, 0.12, 0.010, 0.012])
+targets = DataFrame(moment = ["wage", "wage", "employed", "employed"], edu = ["HS", "College", "HS", "College"],
+                    data = [20.0, 30.0, 0.70, 0.80], se = [0.10, 0.12, 0.010, 0.012])
 mt = MomentTable(targets; keys = [:edu], tol = :se)
 ```
 """
@@ -83,8 +83,8 @@ can be passed as `NaN` (it then counts as missing in [`moment_residuals`](@ref))
 
 # Examples
 ```julia
-run = DataFrame(moment = ["bmi", "bmi", "obese", "obese"], edu = ["College", "HS", "HS", "College"],
-                model = [27.9, 29.0, 0.36, 0.28])
+run = DataFrame(moment = ["wage", "wage", "employed", "employed"], edu = ["College", "HS", "HS", "College"],
+                model = [30.2, 19.9, 0.69, 0.81])
 fit = attach_model(mt, run)
 ```
 """
@@ -188,9 +188,9 @@ over the groups; with `by = nothing` the keys and both model values are included
 
 # Examples
 ```julia
-compare_fit(benchmark, no_norm; labels = ("bench", "k0"))                  # by family
-compare_fit(benchmark, no_norm; by = [:moment, :edu])                    # family × education
-compare_fit(benchmark, no_norm; by = nothing)                            # moment by moment
+compare_fit(benchmark, restricted; labels = ("bench", "k0"))                  # by family
+compare_fit(benchmark, restricted; by = [:moment, :edu])                    # family × education
+compare_fit(benchmark, restricted; by = nothing)                            # moment by moment
 ```
 """
 function compare_fit(a::MomentTable, b::MomentTable; by = :moment, labels = ("a", "b"))

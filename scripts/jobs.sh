@@ -1,5 +1,5 @@
-# Job folders on the clusters, shared by every project (EconTools 2.11; the layout is in ~/Dropbox/WorkingPapers/Clusters/JOBS.md).
-# Sourced, not run: a project's jobs/julia_env.sh sets PROJROOT (the project's folder on scratch, e.g. $WORKROOT/ObesityClusters) and
+# Job folders on the clusters, shared by every project (EconTools 2.11; the layout is in docs/guide/jobs.md).
+# Sourced, not run: a project's jobs/julia_env.sh sets PROJROOT (the project's folder on scratch, e.g. $WORKROOT/MyProject) and
 # CLUSTER, then sources this file. Each job is one folder with
 #   job.txt   "key: value" lines: project, cluster, kind, name, purpose, submitted, commit, slurm (ids, appended on every
 #             (re)submission), command

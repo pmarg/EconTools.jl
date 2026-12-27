@@ -31,13 +31,13 @@ Save a DataFrame as a publication-ready LaTeX table with threeparttable formatti
 
 # Example
 ```julia
-df = DataFrame(cluster=["Hot", "Neutral", "Cold"], hs=[29.31, 29.11, 28.48], college=[28.11, 27.45, 26.95])
+df = DataFrame(region=["North", "Centre", "South"], hs=[20.0, 19.0, 18.0], college=[32.0, 30.0, 28.0])
 save_latex_table(
-    df, "paper/tables/bmi_cluster.tex",
-    caption="BMI by Cluster and Education",
-    label="bmi_cluster",
-    notes=["Average BMI by cluster and education for working-age males."],
-    source="CPS-ATUS (2010-2018)",
+    df, "paper/tables/wage_region.tex",
+    caption="Hourly wage by region and education",
+    label="wage_region",
+    notes=["Made-up data."],
+    source="Example",
     format_cols=[2, 3]
 )
 ```
@@ -45,16 +45,16 @@ save_latex_table(
 # Example with nested headers
 ```julia
 save_latex_table(
-    df, "paper/tables/bmi_comparison.tex",
-    caption="BMI by Cluster and Education",
-    label="bmi_comparison",
+    df, "paper/tables/wage_comparison.tex",
+    caption="Hourly wage by region and education",
+    label="wage_comparison",
     header_groups=[
         (label="High School", span=2),
         (label="College", span=2),
         (label="Average", span=2)
     ],
-    notes=["Simulation results and data for average BMI."],
-    source="Simulation results and CPS-ATUS (2010-2018)",
+    notes=["Made-up data."],
+    source="Example",
     format_cols=[2,3,4,5,6,7]
 )
 ```
@@ -190,10 +190,10 @@ Compatible with the identification_summary.jl code.
 # Example
 ```julia
 save_latex_table_simple(
-    moment1,
-    "table01_bmi_wealth_correlation",
-    "BMI-Wealth Correlation Within PGS Type",
-    "bmi_wealth_corr",
+    correlations,
+    "table01_correlations",
+    "Correlations by group",
+    "correlations",
     format_cols=[3, 4, 5]
 )
 ```

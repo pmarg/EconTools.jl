@@ -39,11 +39,7 @@ Pkg.Registry.add(RegistrySpec(url = "https://github.com/pmarg/Registry"))   # on
 Pkg.add("EconTools")
 ```
 
-## Development
+## Contributing
 
-One working copy, `~/Dropbox/WorkingPapers/EconTools.jl`. To change it: edit, add a test, run
-`julia --project=. -e 'using Pkg; Pkg.test()'`, bump the version in `Project.toml`, commit, tag and push, register with
-LocalRegistry, then `Pkg.update("EconTools")` in each project.
-
-To see the documentation before pushing, run `julia --project=docs docs/make.jl` (the first time, first
-`julia --project=docs -e 'using Pkg; Pkg.instantiate()'`) and open `docs/build/index.html`.
+Bug reports and pull requests are welcome. Run the tests with `julia --project=. -e 'using Pkg; Pkg.test()'`. The
+documentation is built from the docstrings and the guides in `docs/guide/` (`docs/make.jl` says how to build it locally).

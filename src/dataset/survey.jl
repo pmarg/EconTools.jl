@@ -49,7 +49,7 @@ end
     survey_mean(df, var; weight, strata = nothing, psu = nothing, by = nothing, lonely_psu = :error) -> DataFrame
 
 Weighted mean of `df[!, var]` with its design-based (Taylor-linearised) standard error. For a 0/1 variable this is a
-share (the obesity rate, the share trying to lose weight).
+share (for example the obesity rate).
 
 # Arguments
 - `df`: the survey microdata, one row per respondent.

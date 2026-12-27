@@ -6,7 +6,7 @@ simulation implies when agents take x as given. Each evaluation of T is a cluste
 never calls the model: it asks for points, the user runs them and tells it the implied values back.
 
 The update is Newton's method on g(x) = T(x) − x with an estimated Jacobian: from the slope of T that the user expects
-(`slope`, e.g. the response of a cluster's mean to its reference, from a pass-through run), refined by least squares
+(`slope`, e.g. from a run with x moved by one unit), refined by least squares
 on every point evaluated so far once there are enough. With `slope = 0` and no data the first step is the plain
 iteration x ← T(x); with a slope s it is x ← x + g/(1 − s), the damped update that converges in one step when T is
 linear with slope s. Guide: docs/guide/fixed_point.md.

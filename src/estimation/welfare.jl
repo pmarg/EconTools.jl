@@ -65,7 +65,7 @@ Consumption equivalent for any utility: the λ that solves `V0_of(λ) = V1`, by 
 
 # Example
 ```julia
-V0_of(λ) = sum(β^(t-1) * alive[t] * u((1 + λ) * c[t], e[t], bmi[t]) for t in 1:T)
+V0_of(λ) = sum(β^(t-1) * alive[t] * u((1 + λ) * c[t], leisure[t]) for t in 1:T)
 λ = cev(V0_of, V1)
 ```
 """

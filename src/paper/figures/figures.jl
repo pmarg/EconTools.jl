@@ -56,15 +56,15 @@ Save a PGFPlots object as a LaTeX figure file.
 
 # Example
 ```julia
-fig = @pgf Axis({xlabel="Age", ylabel="BMI"},
-    Plot(Table([25, 30, 35], [28.5, 29.1, 29.8])))
+fig = @pgf Axis({xlabel="Age", ylabel="Hourly wage"},
+    Plot(Table([25, 30, 35], [15.0, 18.0, 20.0])))
 
 save_pgfplot(
-    fig, "paper/figures/bmi_age.tex",
-    caption="BMI by Age",
-    label="bmi_age",
-    notes=["Sample restricted to working-age males."],
-    source="HRS (1998-2018)",
+    fig, "paper/figures/wage_age.tex",
+    caption="Hourly wage by age",
+    label="wage_age",
+    notes=["Made-up data."],
+    source="Example",
     standalone=true
 )
 ```
@@ -147,10 +147,10 @@ Simplified wrapper for save_pgfplot compatible with identification_summary.jl.
 # Example
 ```julia
 save_pgfplot_simple(
-    bmi_plot,
-    "figure01_bmi_age_profiles",
-    "BMI Age Profiles by PGS Type",
-    "bmi_age_profiles",
+    wage_plot,
+    "figure01_wage_age",
+    "Hourly wage by age and education",
+    "wage_age",
     width="0.9\\\\textwidth"
 )
 ```
@@ -203,15 +203,15 @@ PGFPlotsX Axis object
 # Example
 ```julia
 ages = 25:5:65
-bmi_low = [27.5, 28.2, 28.9, 29.4, 29.6, 29.5, 29.2, 28.8, 28.3]
-bmi_high = [29.1, 30.0, 30.8, 31.4, 31.7, 31.6, 31.2, 30.6, 29.9]
+wage_hs = [15, 18, 20, 21, 22, 22, 22, 21, 20]
+wage_col = [20, 26, 31, 35, 38, 39, 39, 37, 34]
 
 fig = create_line_plot(
-    ages, [bmi_low bmi_high],
-    ["Low BMI PGS", "High BMI PGS"],
+    ages, [wage_hs wage_col],
+    ["High school", "College"],
     xlabel="Age",
-    ylabel="BMI",
-    title="BMI Trajectories by PGS Type"
+    ylabel="Hourly wage",
+    title="Wages by education"
 )
 ```
 """
@@ -318,14 +318,14 @@ y1 = [1.0, 1.5, 2.0, 2.2, 2.3]
 pgfplot(y1, Legend="GDP Growth", Title="Economic Growth", Path="output/growth")
 
 # Multiple series
-bmi_low = [27.5, 28.2, 28.9, 29.4, 29.6, 29.5]
-bmi_high = [29.1, 30.0, 30.8, 31.4, 31.7, 31.6]
+wage_hs = [15.0, 18.0, 20.0, 21.0, 22.0, 22.0]
+wage_col = [20.0, 26.0, 31.0, 35.0, 38.0, 39.0]
 
-pgfplot(bmi_low, bmi_high,
-        Legend=("Low BMI PGS", "High BMI PGS"),
-        Label=("Age", "BMI"),
-        Title="BMI Trajectories",
-        Path="output/bmi_age",
+pgfplot(wage_hs, wage_col,
+        Legend=("High school", "College"),
+        Label=("Age", "Hourly wage"),
+        Title="Wages by education",
+        Path="output/wage_age",
         PDF=true)
 ```
 

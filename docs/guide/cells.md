@@ -1,6 +1,6 @@
 # Group means with a chosen composition
 
-A group's mean in a simulation (a region's mean BMI) mixes two things: the mean within each cell (region × education)
+A group's mean in a simulation (a region's mean wage) mixes two things: the mean within each cell (region × education)
 and the simulated population's composition across cells. Two definitions are both legitimate, and they answer different
 questions:
 
@@ -19,23 +19,23 @@ using EconTools, DataFrames, StableRNGs
 
 rng = StableRNG(2)
 n = 6000
-panel = DataFrame(region = rand(rng, ["hot", "neutral", "cold"], n))
-panel.edu = [rand(rng) < (r == "hot" ? 0.7 : r == "neutral" ? 0.6 : 0.5) ? "HS" : "College" for r in panel.region]
-panel.bmi = [28.0 + (r == "hot" ? 1.0 : r == "cold" ? -1.0 : 0.0) + (e == "HS" ? 0.8 : -0.8) + 3randn(rng)
+panel = DataFrame(region = rand(rng, ["north", "centre", "south"], n))
+panel.edu = [rand(rng) < (r == "north" ? 0.5 : r == "centre" ? 0.6 : 0.7) ? "HS" : "College" for r in panel.region]
+panel.wage = [25.0 + (r == "north" ? 2.0 : r == "south" ? -2.0 : 0.0) + (e == "HS" ? -5.0 : 5.0) + 3randn(rng)
              for (r, e) in zip(panel.region, panel.edu)]
 
-own = mean(panel, :bmi; by = :region)                      # the population's own composition
-cells = mean(panel, :bmi; by = [:region, :edu])            # region × education cell means
+own = mean(panel, :wage; by = :region)                      # the population's own composition
+cells = mean(panel, :wage; by = [:region, :edu])            # region × education cell means
 ```
 
 `mean(df, var; by, w)` is EconTools' grouped (optionally weighted) mean. Now the data's education shares in each region:
 
 ```julia
-data_shares = DataFrame(region = ["hot", "hot", "neutral", "neutral", "cold", "cold"],
+data_shares = DataFrame(region = ["north", "north", "centre", "centre", "south", "south"],
                         edu = ["HS", "College", "HS", "College", "HS", "College"],
-                        share = [0.66, 0.34, 0.60, 0.40, 0.52, 0.48])
+                        share = [0.55, 0.45, 0.60, 0.40, 0.65, 0.35])
 
-reweighted = aggregate_cells(cells, data_shares; over = :edu, value = :bmi)
+reweighted = aggregate_cells(cells, data_shares; over = :edu, value = :wage)
 ```
 
 `over` names the dimension that is averaged away. Shares need not sum to one within a group (they are normalised), and
@@ -43,7 +43,7 @@ they may be given at a coarser level than the cells. Shares by education alone a
 
 ```julia
 national = DataFrame(edu = ["HS", "College"], share = [0.6, 0.4])
-aggregate_cells(cells, national; over = :edu, value = :bmi)
+aggregate_cells(cells, national; over = :edu, value = :wage)
 ```
 
 `aggregate_cells` stops with an error if a cell has no share, rather than dropping it silently.
@@ -53,7 +53,7 @@ aggregate_cells(cells, national; over = :edu, value = :bmi)
 Compute the benchmark gap and every counterfactual's change with the same definition:
 
 ```julia
-gap(df) = df.bmi[df.region .== "hot"][1] - df.bmi[df.region .== "cold"][1]
+gap(df) = df.wage[df.region .== "north"][1] - df.wage[df.region .== "south"][1]
 gap(own), gap(reweighted)
 ```
 

@@ -30,12 +30,12 @@
     lin = survey_mean(d, :yc; weight = :w, strata = :str, psu = :psu).se[1]
     @test b.estimate ≈ f(d) && size(b.cov) == (2, 2) && isapprox(b.se[1], lin; rtol = 0.3)
     # cells: aggregate region × edu means with external shares
-    cells = DataFrame(region = ["hot", "hot", "cold", "cold"], edu = ["HS", "Col", "HS", "Col"], bmi = [30.0, 28.0, 28.0, 26.0])
-    sh = DataFrame(region = ["hot", "hot", "cold", "cold"], edu = ["HS", "Col", "HS", "Col"], share = [0.75, 0.25, 0.5, 0.5])
+    cells = DataFrame(region = ["north", "north", "south", "south"], edu = ["HS", "Col", "HS", "Col"], wage = [30.0, 28.0, 28.0, 26.0])
+    sh = DataFrame(region = ["north", "north", "south", "south"], edu = ["HS", "Col", "HS", "Col"], share = [0.75, 0.25, 0.5, 0.5])
     a = aggregate_cells(cells, sh; over = :edu)
-    @test a.bmi[a.region .== "hot"][1] ≈ 29.5 && a.bmi[a.region .== "cold"][1] ≈ 27.0
+    @test a.wage[a.region .== "north"][1] ≈ 29.5 && a.wage[a.region .== "south"][1] ≈ 27.0
     sh2 = DataFrame(edu = ["HS", "Col"], share = [3.0, 1.0])                                     # by edu only, not normalised
-    a2 = aggregate_cells(cells, sh2; over = :edu, value = :bmi)
-    @test a2.bmi[a2.region .== "cold"][1] ≈ 27.5
+    a2 = aggregate_cells(cells, sh2; over = :edu, value = :wage)
+    @test a2.wage[a2.region .== "south"][1] ≈ 27.5
     @test_throws ErrorException aggregate_cells(cells, sh2[1:1, :]; over = :edu)
 end

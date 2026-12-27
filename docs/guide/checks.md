@@ -15,8 +15,8 @@ using EconTools, StableRNGs
 function reduced_model()
     rng = StableRNG(1)
     V = cumsum(rand(rng, 50, 4); dims = 1)                  # stand-ins for value functions and a panel
-    panel_bmi = 25 .+ 3 .* randn(rng, 1000)
-    return Dict("V" => V, "policy" => V ./ 2, "panel_bmi" => panel_bmi)
+    panel_wage = 25 .+ 3 .* randn(rng, 1000)
+    return Dict("V" => V, "policy" => V ./ 2, "panel_wage" => panel_wage)
 end
 
 file = joinpath(mktempdir(), "golden_sha256.txt")
@@ -42,7 +42,7 @@ in the commit message. The test then guards the new numbers.
 
 Bitwise equality requires the same Julia version and fixed seeds. Where results depend on the order of a parallel
 reduction, it also requires the same number of threads or MPI ranks. Run the test the same way each time (one rank, one
-thread). ObesityClusters' `test/regression.jl` follows this pattern.
+thread).
 
 ## Is the solver's maximum the maximum?
 

@@ -1,8 +1,7 @@
 #=
 Project workflow helpers (v2.9.0, 23 December 2026)
 
-- data_root, raw_path: the shared raw-data folder of all projects, ~/Dropbox/WorkingPapers/Data unless the environment
-  variable DATA_ROOT names another (a cluster's copy, another machine's Dropbox)
+- data_root, raw_path: the raw-data folder shared by projects, named by the environment variable DATA_ROOT
 - parse_settings, dedupe_settings: run settings written as KEY=value tokens (a run's line in a grid file, a job's
   environment), each key once at its last value, which is the value `env` applies when a key is repeated
 =#
@@ -10,7 +9,8 @@ Project workflow helpers (v2.9.0, 23 December 2026)
 """
     data_root() -> String
 
-The shared raw-data folder: `ENV["DATA_ROOT"]` if set, otherwise `~/Dropbox/WorkingPapers/Data`.
+The raw-data folder shared by projects: `ENV["DATA_ROOT"]`. Set it on each computer; without it, a default folder in
+the home directory is used.
 """
 data_root() = get(ENV, "DATA_ROOT", joinpath(homedir(), "Dropbox", "WorkingPapers", "Data"))
 

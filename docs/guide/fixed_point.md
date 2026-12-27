@@ -1,9 +1,8 @@
 # Equilibrium objects by batch fixed point
 
 Many counterfactuals end with an equilibrium condition: the object agents take as given must equal what their choices
-imply. In ObesityClusters it is the reference BMI of each region: people respond to it, and in equilibrium it equals the
-region's mean BMI. A wage, a tax rate that balances a budget, or a price works the same way. Write the object as a
-vector x. A run with x taken as given implies T(x), and an equilibrium is a fixed point
+imply. Examples are a price that clears a market, a tax rate that balances a budget, or a wage that depends on how many
+people work. Write the object as a vector x. A run with x taken as given implies T(x), and an equilibrium is a fixed point
 
   x = T(x).
 
@@ -21,7 +20,7 @@ where S is the Jacobian of T. Two cases explain the role of S:
   is strong.
 - **S = s I with 0 < s < 1**, the "pass-through" s: each coordinate's T moves by s per unit of x. The update is
   x_new = x + g(x) / (1 − s). If T is linear with that slope, this lands on the fixed point in one step. It is the
-  hand rule Δ = (m − b)/(1 − s) for the reference level, done by the solver.
+  rule one would apply by hand, done by the solver.
 
 You give the slope you expect (`slope`). Once the evaluated points identify the Jacobian (n + 1 points with some spread),
 the solver estimates it by least squares on the recent points and uses that instead. A wrong prior slope therefore costs
@@ -29,21 +28,22 @@ an extra round or two, not convergence.
 
 ## Example: three regions
 
-The mean BMI of each region responds to its own reference with a pass-through of about 0.25, and a little to the other
-regions'. This stand-in T is what a round of runs would return.
+People take the average wage of their region as given, and their choices imply a new average. Each region's average
+responds to its own wage with a slope of about 0.25, and a little to the other regions'. This stand-in T is what a round
+of runs would return.
 
 ```julia
 using EconTools
 
 base = [22.0, 21.5, 20.8]
 P = [0.25 0.02 0.00; 0.02 0.24 0.02; 0.00 0.02 0.23]
-T(x) = base .+ P * x .+ 0.002 .* (x .- 28) .^ 2        # region means implied by references x
+T(x) = base .+ P * x .+ 0.002 .* (x .- 28) .^ 2        # average wages implied by the wages x
 
 st = BatchFixedPoint([30.0, 29.0, 28.0]; slope = 0.25, tol = 1e-4)
 for _ in 1:20
     converged(st) && break
-    X = ask(st)                                          # the references to run, one row per run
-    TX = reduce(vcat, (T(X[k, :])' for k in 1:size(X, 1)))   # the means the runs imply
+    X = ask(st)                                          # the wages to run, one row per run
+    TX = reduce(vcat, (T(X[k, :])' for k in 1:size(X, 1)))   # the averages the runs imply
     tell!(st, X, TX)
 end
 x, gap = best(st)
@@ -76,22 +76,21 @@ Even with the uninformative prior `slope = 0.0`, this converges in a few rounds.
 
 ## Decomposing a policy effect
 
-The project's decomposition uses three runs of the same policy:
+Three runs separate a policy's direct effect from its equilibrium effect:
 
 - **Benchmark**: the original steady state.
-- **Baseline**: the policy with the reference held at the benchmark's value. This is the mechanical (partial-equilibrium)
-  effect.
-- **Converged**: the policy at the fixed point. This adds the equilibrium (externality) effect.
+- **Baseline**: the policy with x held at the benchmark's value. This is the partial-equilibrium effect.
+- **Converged**: the policy at the fixed point. This adds the equilibrium effect.
 
 The baseline run is the first point to tell, and its implied means are the first T. Telling it before the first `ask`
 saves a round (not run):
 
 ```julia notrun
-st = BatchFixedPoint(ref_benchmark; slope = pass_through, tol = 0.005)
-tell!(st, ref_benchmark', means_of(baseline_run)')      # the baseline: the policy at the benchmark's reference
+st = BatchFixedPoint(x_benchmark; slope = 0.25, tol = 0.005)
+tell!(st, x_benchmark', means_of(baseline_run)')        # the baseline: the policy at the benchmark's x
 # ... rounds as above ...
-ref_eq, gap = best(st)
-mechanical = means_of(baseline_run) .- means_of(benchmark_run)
+x_eq, gap = best(st)
+direct = means_of(baseline_run) .- means_of(benchmark_run)
 equilibrium = means_of(converged_run) .- means_of(baseline_run)
 ```
 

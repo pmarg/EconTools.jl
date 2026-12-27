@@ -1,5 +1,5 @@
 #!/bin/bash
-# List job folders and their state (EconTools 2.11; the layout is in ~/Dropbox/WorkingPapers/Clusters/JOBS.md, the files in jobs.sh).
+# List job folders and their state (EconTools 2.11; the layout is in docs/guide/jobs.md, the files in jobs.sh).
 # Usage: ls.sh [--active] [--all] [root ...]
 #   root      a project's folder on scratch ($PROJROOT, the default) or a local download folder (e.g. results/jobs)
 #   --all     every project under $WORKROOT (the folders next to $PROJROOT)
@@ -26,7 +26,7 @@ HAVE_SACCT=0; command -v sacct > /dev/null 2>&1 && HAVE_SACCT=1
 
 field() { sed -n "s/^$1:[[:space:]]*//p" "$2" | head -1; }
 
-# job.txt written before the shared format (ObesityClusters, 17-26 December 2026): "config <file>", "started|submitted <date>",
+# job.txt written before the shared format (older job folders): "config <file>", "started|submitted <date>",
 # "slurm job <id>" or "array <id> (...)" and "summary <id>"
 legacy_fields() {
     local f=$1

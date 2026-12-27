@@ -1,7 +1,7 @@
 #=
 Aggregating cell means with chosen shares (v2.10.0, 24 December 2026)
 
-A simulated population's mean over a group (a region's mean BMI) depends on the group's composition in the simulation.
+A simulated population's mean over a group (a region's mean wage) depends on the group's composition in the simulation.
 To compare with data, or to hold composition fixed across counterfactuals, the group mean can instead be built from
 cell means (region × education) weighted by external shares (the data's education shares in each region). Cell means
 themselves come from `mean(df, var; by, w)`. Guide: docs/guide/cells.md.
@@ -14,7 +14,7 @@ Group means built from cell means and external shares: for each group of the rem
 Σ value × share / Σ share over the cells in `over`.
 
 # Arguments
-- `cells`: one row per cell, with the cell's columns and its mean (e.g. `mean(panel, :bmi; by = [:region, :edu])`).
+- `cells`: one row per cell, with the cell's columns and its mean (e.g. `mean(panel, :wage; by = [:region, :edu])`).
 - `shares`: the weight of each cell, with the columns that identify a cell's share and `share`. It may identify cells
   by fewer columns than `cells` (shares by education only, applied in every region) and need not sum to one (they are
   normalised within each group).
@@ -32,9 +32,9 @@ cell has no share.
 
 # Examples
 ```julia
-cells = mean(panel, :bmi; by = [:region, :edu])                    # simulated region × education means
-pc = mean(panel, :bmi; by = :region)                               # the simulation's own composition
-c  = aggregate_cells(cells, data_shares; over = :edu, value = :bmi)  # the data's education mix in each region
+cells = mean(panel, :wage; by = [:region, :edu])                    # simulated region × education means
+pc = mean(panel, :wage; by = :region)                               # the simulation's own composition
+c  = aggregate_cells(cells, data_shares; over = :edu, value = :wage)  # the data's education mix in each region
 ```
 """
 function aggregate_cells(cells::AbstractDataFrame, shares::AbstractDataFrame; over, value = nothing, share::Symbol = :share)

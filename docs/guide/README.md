@@ -55,13 +55,5 @@ loop runs in a few seconds.
   residuals and one unit is one tolerance. `MomentTable` builds them.
 - **Coordinates are in steps.** Inside the solvers, one unit is one finite-difference step of each parameter, so
   parameters on different scales are treated alike.
-- **Raw data** are read from the shared folder: `raw_path("nhanes", "DEMO_J.xpt")` is
-  `~/Dropbox/WorkingPapers/Data/nhanes/DEMO_J.xpt`, or the folder named by the environment variable `DATA_ROOT` (on a
-  cluster).
-
-## Changing EconTools
-
-There is one working copy: `~/Dropbox/WorkingPapers/EconTools.jl`. Projects use registered releases, so a cluster
-gets exactly the code you tested. To change EconTools: edit in that folder, add a test, run `julia --project=. -e
-'using Pkg; Pkg.test()'`, bump the version in `Project.toml`, commit, tag and push, register the release in the
-LocalRegistry, and then run `Pkg.update("EconTools")` in each project.
+- **Raw data** are read from one folder, named by the environment variable `DATA_ROOT`: `raw_path("nhanes", "DEMO_J.xpt")`
+  is the file `nhanes/DEMO_J.xpt` inside it. The same script then runs on any computer.

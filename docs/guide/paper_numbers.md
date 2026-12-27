@@ -6,7 +6,7 @@ has two parts:
 
 - **Table rows.** A script writes the body rows of each table to a `.tex` file. The paper keeps the caption, header and
   notes, and reads the rows inside its `tabular`.
-- **Numbers in the text.** A script writes `\newcommand` macros (`\cfShareRef` → `63\%`). The text uses the macros.
+- **Numbers in the text.** A script writes `\newcommand` macros (`\shareTaxes` → `40\%`). The text uses the macros.
 
 When the results change, `diff_macros` lists what changed: sign flips, large moves, numbers added or removed. That list
 feeds the response letter and the change log.
@@ -16,23 +16,23 @@ feeds the response letter and the change log.
 ```julia
 using EconTools
 
-latex_signed(0.287)        # "\$+0.29\$": a change, with its sign
+latex_signed(0.248)        # "\$+0.25\$": a change, with its sign
 latex_signed(-0.004)       # "\$0.00\$": no sign on a zero
-latex_pct(0.634)           # "63\\%": a share as whole per cent
+latex_pct(0.404)           # "40\\%": a share as whole per cent
 latex_plain(-0.03)         # "\$-0.03\$": a level; negatives in math mode
-latex_number(1.1051)       # "1.11": for a macro
+latex_number(1.2345)       # "1.23": for a macro
 ```
 
 ## Table rows
 
 ```julia
 dir = mktempdir()
-rows = [latex_row("Reference BMI", [latex_signed(0.69), latex_signed(-0.71), latex_pct(0.63)]),
-        latex_row("Education shares", [latex_signed(0.10), latex_signed(-0.12), latex_pct(0.10)]),
+rows = [latex_row("Taxes", [latex_signed(0.40), latex_signed(-0.40), latex_pct(0.40)]),
+        latex_row("Wages", [latex_signed(0.20), latex_signed(-0.30), latex_pct(0.25)]),
         "\\midrule",
-        latex_row("Place", [latex_signed(0.83), latex_signed(-0.84), latex_pct(0.75)])]
-write_latex_rows(joinpath(dir, "cluster_decomp.tex"), rows; source = "analysis/paper_tables.jl")
-print(read(joinpath(dir, "cluster_decomp.tex"), String))
+        latex_row("Both", [latex_signed(0.60), latex_signed(-0.70), latex_pct(0.65)])]
+write_latex_rows(joinpath(dir, "decomposition.tex"), rows; source = "analysis/paper_tables.jl")
+print(read(joinpath(dir, "decomposition.tex"), String))
 ```
 
 In the paper, read the rows with a primitive `\input`. A plain `\input` inside a `tabular` breaks `\midrule`
@@ -43,9 +43,9 @@ In the paper, read the rows with a primitive `\input`. A plain `\input` inside a
 ...
 \begin{tabular}{lrrr}
 \toprule
- & Hot & Cold & Share \\
+ & North & South & Share \\
 \midrule
-\inputrows{tables/generated/cluster_decomp}
+\inputrows{tables/generated/decomposition}
 \bottomrule
 \end{tabular}
 ```
@@ -53,12 +53,12 @@ In the paper, read the rows with a primitive `\input`. A plain `\input` inside a
 ## Numbers in the text
 
 ```julia
-write_latex_macros(joinpath(dir, "numbers.tex"), ["\\cfShareRef" => latex_pct(0.63), "\\cfGapCluster" => latex_number(1.105)];
+write_latex_macros(joinpath(dir, "numbers.tex"), ["\\shareTaxes" => latex_pct(0.40), "\\gapRegions" => latex_number(1.2)];
                    source = "analysis/paper_tables.jl")
 read_latex_macros(joinpath(dir, "numbers.tex"))
 ```
 
-`\input{tables/generated/numbers}` in the preamble, then "the reference accounts for \cfShareRef{} of the gap".
+`\input{tables/generated/numbers}` in the preamble, then "taxes account for \shareTaxes{} of the gap".
 
 ## What changed between two versions
 
@@ -66,9 +66,9 @@ Keep a copy of `numbers.tex` from the version a referee saw. After a re-estimate
 
 ```julia
 old = joinpath(dir, "numbers_submitted.tex")
-write_latex_macros(old, ["\\cfShareRef" => "71\\%", "\\cfGapCluster" => "1.10", "\\cfEffect" => "\$-0.05\$", "\\cfOld" => "3"])
+write_latex_macros(old, ["\\shareTaxes" => "50\\%", "\\gapRegions" => "1.20", "\\effectTransfer" => "\$-0.05\$", "\\countOld" => "3"])
 new = joinpath(dir, "numbers.tex")
-write_latex_macros(new, ["\\cfShareRef" => "63\\%", "\\cfGapCluster" => "1.11", "\\cfEffect" => "\$0.02\$", "\\cfNew" => "4"])
+write_latex_macros(new, ["\\shareTaxes" => "40\\%", "\\gapRegions" => "1.21", "\\effectTransfer" => "\$0.02\$", "\\countNew" => "4"])
 
 diff_macros(old, new; rel = 0.10)
 ```
@@ -87,8 +87,8 @@ Flags, in the order they are listed:
 
 ## In a project
 
-ObesityClusters' `analysis/paper_tables.jl` reads the result folders named in `paper/tables/generated/sources.toml` and
-writes every table's rows and `numbers.tex`. A new estimate changes only `sources.toml`.
+Keep one script that writes every table's rows and `numbers.tex`, and one small file that names the result folders it
+reads. A new estimate then changes only that file.
 
 ## Reference
 

@@ -117,8 +117,7 @@ regression on all the points of the search, which is right for the search but ca
 
 ## On a cluster
 
-A run takes hours, so the loop is split into a small script with two commands (as ObesityClusters'
-`jobs/smm_lm.jl`). `init` creates the solver, and `step` tells the finished batch and writes the next one as a grid file
+A run takes hours, so the loop is split into a small script with two commands. `init` creates the solver, and `step` tells the finished batch and writes the next one as a grid file
 for the array job (not run):
 
 ```julia notrun

@@ -28,9 +28,9 @@ process or few points: it matches the variance and the persistence of the proces
 `bilerp_flat` interpolates a function of two states, for example a value function between grid points:
 
 ```julia
-bmi = collect(range(18.0, 40.0, length = 12))
-V = [log(1 + a) - 0.01 * (b - 22)^2 for a in assets, b in bmi]  # assets × BMI
-v = bilerp_flat(assets, bmi, V, 12.5, 26.3)
+health = collect(range(0.0, 1.0, length = 12))
+V = [log(1 + a) + 2h for a in assets, h in health]     # assets × health
+v = bilerp_flat(assets, health, V, 12.5, 0.4)
 ```
 
 ## Statistics by group
@@ -42,13 +42,13 @@ using DataFrames
 
 df = DataFrame(age = [26, 31, 33, 42, 47, 58],
                edu = ["HS", "College", "HS", "College", "HS", "HS"],
-               bmi = [24.1, 23.0, 27.5, 25.2, 29.4, 30.1],
+               wage = [15.0, 24.0, 18.0, 30.0, 20.0, 21.0],
                weight = [2, 1, 3, 1, 2, 1])
 
-mean(df, :bmi)                                      # one number
-by_edu = mean(df, :bmi; by = :edu, w = :weight)     # a data frame with columns edu and bmi
-median(df, :bmi; by = :edu)
-quantile(df, :bmi, 0.9)
+mean(df, :wage)                                      # one number
+by_edu = mean(df, :wage; by = :edu, w = :weight)     # a data frame with columns edu and wage
+median(df, :wage; by = :edu)
+quantile(df, :wage, 0.9)
 ```
 
 `assign_groups!` adds a column with group numbers. Group 1 is 25-34 here, group 2 is 35-44, and the last one is 55 and over:
@@ -56,7 +56,7 @@ quantile(df, :bmi, 0.9)
 ```julia
 assign_groups!(df, :age, :age_group, 25:10:55)
 @assert df.age_group == [1, 1, 1, 2, 3, 4]
-by_age = mean(df, :bmi; by = [:edu, :age_group], w = :weight)
+by_age = mean(df, :wage; by = [:edu, :age_group], w = :weight)
 ```
 
 The standard errors of a survey with strata and clusters need `survey_mean` ([survey.md](survey.md)).
@@ -69,26 +69,26 @@ sets: `DATA_MODEL_COLORS` (data black, model orange), `EDU_COLORS` (high school 
 
 ```julia
 ages = 25:5:60
-data = [23.3, 24.8, 26.0, 27.0, 27.7, 28.4, 29.0, 29.3]
-model = [23.5, 24.7, 25.6, 26.7, 27.7, 28.7, 29.8, 30.8]
+data = [15.0, 18.0, 20.0, 22.0, 23.0, 24.0, 24.0, 23.0]
+model = [14.5, 18.5, 20.5, 21.5, 23.5, 24.5, 23.5, 22.5]
 
 fig = line_plot(ages, [data, model]; labels = ["Data", "Model"], colors = DATA_MODEL_COLORS,
-                xlabel = "Age", ylabel = "BMI")
+                xlabel = "Age", ylabel = "Hourly wage")
 ```
 
 `group_line_plot` draws several panels with one shared legend. To compare data and model by education, use one panel per
 group:
 
 ```julia
-panels = group_line_plot([(ages, [data, model]), (ages, [data .- 1.2, model .- 1.3])];
+panels = group_line_plot([(ages, [data, model]), (ages, [data .* 1.5, model .* 1.5])];
                          titles = ["High school", "College"], labels = ["Data", "Model"],
-                         colors = DATA_MODEL_COLORS, xlabel = "Age", ylabel = "BMI", ymin = 20, ymax = 32)
+                         colors = DATA_MODEL_COLORS, xlabel = "Age", ylabel = "Hourly wage", ymin = 0, ymax = 40)
 ```
 
 `save_figure` writes two files: a `.tex` for `\input` in the paper and a `.pdf` to look at. It needs LaTeX:
 
 ```julia notrun
-save_figure(panels, "figures/bmi_age_education")
+save_figure(panels, "figures/wage_age_education")
 ```
 
 Any other pgfplots axis option can be given as a keyword, with underscores for spaces: `xtick = [25, 40, 55]`.
@@ -96,9 +96,9 @@ Any other pgfplots axis option can be given as a keyword, with underscores for s
 ## Tables
 
 ```julia
-file = joinpath(mktempdir(), "bmi_education.tex")
-save_latex_table(by_edu, file; caption = "BMI by education", label = "bmi_education",
-                 notes = ["Weighted means."], source = "NLSY79", format_cols = [2], num_format = "%.1f")
+file = joinpath(mktempdir(), "wage_education.tex")
+save_latex_table(by_edu, file; caption = "Hourly wage by education", label = "wage_education",
+                 notes = ["Weighted means."], source = "Made-up data", format_cols = [2], num_format = "%.1f")
 ```
 
 For tables whose layout lives in the paper and whose rows come from a script, see [paper_numbers.md](paper_numbers.md).

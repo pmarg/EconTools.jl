@@ -6,11 +6,11 @@ a run is attached, the model's value. Everything an estimation reports follows f
 - the weighted residuals rᵢ = (modelᵢ − dataᵢ) / tolᵢ, the vector `BatchLM` minimises;
 - the objective Σ rᵢ², so a moment's weight is 1 / tolᵢ²;
 - how much of the objective each family of moments carries, and whether the model is above or below the data;
-- the comparison of two fits: which moments got worse when a parameter is held (the κ profile asks exactly this).
+- the comparison of two fits: which moments got worse when a parameter is held fixed.
 
 ## The idea: families and keys
 
-Moments come in families (mean BMI, the obesity rate, exercise), and within a family they are indexed by keys
+Moments come in families (the mean wage, the employment rate, hours), and within a family they are indexed by keys
 (education, region, age). A row is identified by its family name and its keys. That one convention lets a run's output
 be matched to the targets whatever order the run writes them in, and lets every summary be split by family, by
 education or by any other key.
@@ -25,10 +25,10 @@ moment: tolerance × 2 is a quarter of the weight.
 using EconTools, DataFrames
 
 targets = DataFrame(
-    moment = ["bmi", "bmi", "bmi", "bmi", "obese", "obese"],
+    moment = ["wage", "wage", "wage", "wage", "employed", "employed"],
     edu    = ["HS", "HS", "College", "College", "HS", "College"],
     age    = [30, 50, 30, 50, 0, 0],                    # 0: all ages
-    data   = [28.4, 29.6, 26.9, 27.8, 0.39, 0.27],
+    data   = [18.0, 21.0, 26.0, 34.0, 0.70, 0.80],
     se     = [0.15, 0.15, 0.18, 0.18, 0.012, 0.014])
 
 mt = MomentTable(targets; keys = [:edu, :age], tol = :se)
@@ -42,10 +42,10 @@ them on the family and the keys, and ignores the rest:
 
 ```julia
 run = DataFrame(
-    moment = ["obese", "obese", "bmi", "bmi", "bmi", "bmi", "sd_bmi"],
+    moment = ["employed", "employed", "wage", "wage", "wage", "wage", "sd_wage"],
     edu    = ["College", "HS", "HS", "HS", "College", "College", "HS"],
     age    = [0, 0, 50, 30, 50, 30, 0],
-    model  = [0.29, 0.38, 29.9, 28.3, 27.7, 27.2, 6.1])
+    model  = [0.82, 0.69, 21.3, 17.9, 33.9, 26.3, 9.5])
 
 fit = attach_model(mt, run)
 moment_residuals(fit)      # (model − data) / se, in the order of `targets`
@@ -69,11 +69,11 @@ is above the data on average).
 
 ## Comparing two fits
 
-The question "which moments deteriorate when the norm is switched off" is a comparison of two `MomentTable`s with
-the same targets: the benchmark estimate and the re-estimate with κ = 0.
+The question "which moments get worse when a channel is switched off" is a comparison of two `MomentTable`s with the
+same targets: the benchmark estimate and a re-estimate with that channel's parameter κ set to zero.
 
 ```julia
-run_k0 = copy(run); run_k0.model = [0.31, 0.37, 30.4, 28.1, 27.6, 27.4, 6.0]
+run_k0 = copy(run); run_k0.model = [0.84, 0.68, 21.8, 17.7, 33.8, 26.5, 9.4]
 k0 = attach_model(mt, run_k0)
 
 compare_fit(fit, k0; labels = ("bench", "k0"))
@@ -89,11 +89,10 @@ compare_fit(fit, k0; by = nothing, labels = ("bench", "k0"))
 
 ## In a project
 
-In ObesityClusters the targets live in the parameter files and each run writes `run_resid.csv`. A run summary would
-build the table once and attach every run to it (not run):
+A run summary builds the table once and attaches every run to it (not run):
 
 ```julia notrun
-mt = MomentTable(targets_df; keys = [:edu, :cluster, :age], tol = :tol)
+mt = MomentTable(targets_df; keys = [:edu, :region, :age], tol = :tol)
 for run in runs
     fit = attach_model(mt, CSV.read(joinpath(run, "run_moments.csv"), DataFrame))
     tell_row = moment_residuals(fit)          # for BatchLM

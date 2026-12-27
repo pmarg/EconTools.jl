@@ -3,9 +3,9 @@
 @testset "LaTeX Table Generation" begin
     @testset "save_latex_table - basic" begin
         df = DataFrame(
-            Cluster = ["Hot", "Neutral", "Cold"],
-            HS = [29.31, 29.11, 28.48],
-            College = [28.11, 27.45, 26.95]
+            Region = ["North", "Centre", "South"],
+            HS = [20.50, 19.50, 18.50],
+            College = [32.50, 30.50, 28.50]
         )
 
         mktempdir() do tmpdir
@@ -24,8 +24,8 @@
             @test occursin("\\caption{Test Table}", content)
             @test occursin("\\label{tab:test_tab}", content)
             @test occursin("\\begin{threeparttable}", content)
-            @test occursin("Hot", content)
-            @test occursin("29.31", content)
+            @test occursin("North", content)
+            @test occursin("20.50", content)
         end
     end
 

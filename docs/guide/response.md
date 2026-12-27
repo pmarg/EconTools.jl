@@ -111,13 +111,13 @@ to keep control of each round, for instance with some coordinates held fixed.
 
 ## In a project
 
-ObesityClusters' coordinates include one that is not elementwise: the food level is scaled so that the type grid's mean
-stays fixed as its spread changes. Keep such a coordinate in the project. Use `ParameterCoordinates` for the elementwise ones,
+Some coordinates are not elementwise, for example a level that is rescaled so that a grid's mean stays fixed when its
+spread changes. Keep such a coordinate in the project. Use `ParameterCoordinates` for the elementwise ones,
 and compose (not run):
 
 ```julia notrun
 c = ParameterCoordinates(names_elementwise, x0_elementwise, steps; transform = :log, lb = 0)
-x_of(z) = assemble(from_coords(c, z[elementwise]), food_level(z[food_coords]))   # the project's own map
+x_of(z) = assemble(from_coords(c, z[elementwise]), level(z[level_coords]))   # the project's own map
 ```
 
 ## Pitfalls
