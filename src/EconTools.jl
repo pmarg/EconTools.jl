@@ -100,7 +100,7 @@ export save_latex_table, save_latex_table_simple, format_number
 export latex_signed, latex_pct, latex_plain, latex_number, latex_row, write_latex_rows, write_latex_macros
 export data_root, raw_path, parse_settings, dedupe_settings
 export save_pgfplot, save_pgfplot_simple, create_line_plot
-export line_plot, group_line_plot, save_figure, PALETTE, DATA_COLOR, MODEL_COLOR
+export line_plot, group_line_plot, save_figure, PALETTE, DATA_COLOR, MODEL_COLOR, DATA_MODEL_COLORS, EDU_COLORS
 
 ## Model Parameters system
 export AbstractParameter,

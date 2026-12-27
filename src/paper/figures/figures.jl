@@ -417,11 +417,17 @@ end
 """Line colors in order: airforceblue, cadmiumorange, asparagus, amaranth (pgfplots_pre)."""
 const PALETTE = ["airforceblue", "cadmiumorange", "asparagus", "amaranth"]
 
-"""Color of data series in data-vs-model plots (`PALETTE[1]`)."""
-const DATA_COLOR = PALETTE[1]
+"""Color of data series in data-vs-model plots: black, usually with a light grey confidence band."""
+const DATA_COLOR = "black"
 
 """Color of model series in data-vs-model plots (`PALETTE[2]`)."""
 const MODEL_COLOR = PALETTE[2]
+
+"""Colors of a data and a model series, in this order: `line_plot(x, [data, model]; colors=DATA_MODEL_COLORS)`."""
+const DATA_MODEL_COLORS = [DATA_COLOR, MODEL_COLOR]
+
+"""Colors of education groups on the same axes, in this order: high school (red), college (blue), average (black)."""
+const EDU_COLORS = ["amaranth", "airforceblue", "black"]
 
 ## Series i's x values: a shared vector, or one vector per series
 series_x(x, i) = eltype(x) <: AbstractVector ? x[i] : x
@@ -451,7 +457,7 @@ thick lines, no grid, `colors[i]` for series i, legend centered below the axis.
   data and model observed at different ages).
 - `ys`: vector of y vectors, one per series.
 - `labels`: legend entries, one per series; empty for no legend.
-- `colors`: colors defined in `pgfplots_pre` (`PALETTE`, `DATA_COLOR`, `MODEL_COLOR`).
+- `colors`: colors defined in `pgfplots_pre` (`PALETTE`, the default; `DATA_MODEL_COLORS`; `EDU_COLORS`) or black.
 - `width`, `height`: axis size (the axis box itself: `scale only axis`); `height`
   `nothing` keeps the pgfplots aspect ratio.
 - `legend_columns`: entries per legend row.
@@ -463,7 +469,7 @@ thick lines, no grid, `colors[i]` for series i, legend centered below the axis.
 # Example
 ```julia
 ax = line_plot([ages_data, ages_model], [lfp_data, lfp_model];
-               labels=["Data", "Model"], xlabel="Age", ylabel="LFP (\\\\%)", ymin=0)
+               labels=["Data", "Model"], colors=DATA_MODEL_COLORS, xlabel="Age", ylabel="LFP (\\\\%)", ymin=0)
 save_figure(ax, "figures/lfp_age")
 ```
 """
@@ -513,7 +519,7 @@ legend is centered below the whole figure, under the bottom row's tick and axis 
 # Example
 ```julia
 gp = group_line_plot([(ages, [hs_data, hs_model]), (ages, [col_data, col_model])];
-                     titles=["High School", "College"], labels=["Data", "Model"],
+                     titles=["High School", "College"], labels=["Data", "Model"], colors=DATA_MODEL_COLORS,
                      xlabel="Age", ylabel="LFP (\\\\%)", ymin=0)
 save_figure(gp, "figures/lfp_age_by_edu")
 ```

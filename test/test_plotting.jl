@@ -211,6 +211,10 @@ end
     @test occursin("x tick label style={{rotate=45}}", tex) && occursin("ymin={0}", tex)
     @test occursin("LegendEntry", tex) == false && count("\\addlegendentry", tex) == 2
     @test_throws AssertionError line_plot(x, [x, x]; labels=["only one"])
+    tex = print_tex(String, line_plot(x, [x, 2x]; colors=DATA_MODEL_COLORS))
+    @test occursin("color={black}", tex) && occursin("color={cadmiumorange}", tex)
+    tex = print_tex(String, line_plot(x, [x, 2x, 3x]; colors=EDU_COLORS))
+    @test all(c -> occursin("color={$c}", tex), ["amaranth", "airforceblue", "black"]) && !occursin("dashed", tex)
 
     panels = [(x, [x, 2x]) for _ in 1:4]
     pic = group_line_plot(panels; layout=(2, 2), titles=["a", "b", "c", "d"], labels=["Data", "Model"],
