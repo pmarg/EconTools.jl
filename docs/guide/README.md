@@ -12,6 +12,7 @@ the version you have. The only exceptions are blocks marked "not run" (they need
 
 | I want to... | Guide | Main functions |
 |---|---|---|
+| Make grids and shocks, group statistics, figures, tables and parameters | [basics.md](basics.md) | `expspace`, `rouwenhorst`, `mean(df, var; by, w)`, `line_plot`, `save_latex_table`, `Parameter` |
 | Estimate a model by SMM on a cluster, from start to finish | [smm.md](smm.md) | `MomentTable`, `BatchLM`, `ls_covariance`, `ags_sensitivity` |
 | Hold my targets, compute residuals and the objective, see which moments fit worse | [moments.md](moments.md) | `MomentTable`, `attach_model`, `moment_residuals`, `compare_fit` |
 | Move parameters in log or logit steps, build designs, get a Jacobian from runs | [response.md](response.md) | `ParameterCoordinates`, `axis_design`, `fd_jacobian`, `fit_local_quadratic`, `minimize_local` |

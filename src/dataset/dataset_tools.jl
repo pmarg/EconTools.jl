@@ -111,7 +111,7 @@ Split the ages `start_age:end_age` into consecutive groups of `interval` years.
 create_age_groups(25, 36, 5)  # [(25, 29), (30, 34), (35, 36)]
 ```
 
-See also [`assign_age_groups`](@ref), [`assign_groups!`](@ref).
+See also `EconTools.assign_age_groups` (not exported) and [`assign_groups!`](@ref).
 """
 function create_age_groups(start_age, end_age, interval)
   age_groups = []

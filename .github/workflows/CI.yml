@@ -1,10 +1,12 @@
-# Runs test/runtests.jl on every push to master and every pull request (and by hand: Actions > CI > Run workflow).
+# Runs test/runtests.jl and builds the documentation on every push to master, every tag and every pull request (and by hand:
+# Actions > CI > Run workflow). A push to master or a tag also publishes the documentation at https://pmarg.github.io/EconTools.jl/
 # Every dependency is in the General registry, and Manifest.toml fixes the versions, so the tests use the same packages as locally.
 name: CI
 on:
   push:
     branches:
       - master
+    tags: ['*']
   pull_request:
   workflow_dispatch:
 concurrency:
@@ -24,5 +26,29 @@ jobs:
         with:
           version: '1.12' # the version of Manifest.toml
       - uses: julia-actions/cache@v3
+      - name: Install LaTeX (the figure tests compile figures)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends texlive-luatex texlive-latex-extra texlive-pictures texlive-fonts-recommended lmodern
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
+  docs:
+    name: Documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: write
+      contents: write # publishes to the gh-pages branch
+      statuses: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1.12'
+      - uses: julia-actions/cache@v3
+      - name: Install the documentation's packages
+        run: julia --color=yes --project=docs -e 'using Pkg; Pkg.instantiate()'
+      - name: Build and publish
+        run: julia --color=yes --project=docs docs/make.jl
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

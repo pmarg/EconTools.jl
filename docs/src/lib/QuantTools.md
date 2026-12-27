@@ -1,6 +1,0 @@
-# QuantTools
-
-```@docs
-tauchen
-expspace
-```

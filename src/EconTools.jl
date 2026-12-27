@@ -1,29 +1,18 @@
 """
     EconTools
 
-A collection of reusable utilities for applied economics research, including:
-- **Grid generation & numerical methods**: expspace, tauchen, rouwenhorst, bilerp_flat
-- **Data manipulation**: pivot_longer, reshape_results!, tab, assign_quantile_groups
-- **LaTeX output**: save_latex_table, save_pgfplot for publication-ready tables & figures
-- **Parameter management**: Self-documenting parameter types with descriptions
-- **R integration**: ensure_r_packages for RCall workflows
-- **Performance profiling**: TimerOutputs integration
-- **Literate rendering**: literate_render for one-command PDF generation from .jl scripts
-- **Estimation**: BatchLM, a batch Levenberg-Marquardt (ask/tell, resumable) for simulated estimators, with sandwich
+Reusable tools for structural and applied economics projects:
+- **Grids and Markov chains**: `expspace`, `tauchen`, `rouwenhorst`, `bilerp_flat`
+- **Data frames**: weighted statistics by group (`mean(df, var; by, w)`), `assign_groups!`, `pivot_longer`
+- **Survey data**: weighted means with design-based standard errors, the Rao-Wu bootstrap for moment covariances
+- **Estimation**: `BatchLM`, a batch Levenberg-Marquardt (ask/tell, resumable) for simulated estimators, with sandwich
   covariance and sensitivity; moment tables, estimation coordinates and local response surfaces, a batch fixed-point
   solver, consumption-equivalent welfare
-- **Survey data**: weighted means with design-based standard errors, the Rao-Wu bootstrap for moment covariances
+- **Papers**: figures in the house style (`line_plot`, `save_figure`), tables (`save_latex_table`), numbers for the text
+- **Parameters**: values with a description and bounds (`Parameter`, `BoundedParameter`, `ParameterGroup`)
 - **Checks**: bitwise regression tests, maximiser checks, comparison of a paper's generated numbers
-Guides with worked examples: docs/guide/ (start with docs/guide/README.md).
 
-# Dependencies
-- Core: DataFrames, Statistics, StatsBase, CategoricalArrays
-- Numerical: Distributions, StatsFuns, Interpolations
-- Plotting: PGFPlotsX
-- I/O: CSV, CodecZlib, Mmap
-- Rendering: Literate (for literate_render)
-- Other: Printf, TimerOutputs, ModelParameters, Parameters, StableRNGs
-- Optional: GLM (for residualize_pgs), RCall (for ensure_r_packages)
+Documentation: https://pmarg.github.io/EconTools.jl/ (its guides are in docs/guide/).
 """
 module EconTools
 
@@ -31,10 +20,6 @@ module EconTools
 using Statistics, Distributions, StatsFuns, StatsBase, StableRNGs
 using PGFPlotsX, DataFrames, Printf, CategoricalArrays
 using Literate
-
-## Optional dependencies (needed for specific functions)
-## GLM: Required for residualize_pgs()
-## RCall: Required for ensure_r_packages()
 
 ## Model Parameters
 import Base.getproperty

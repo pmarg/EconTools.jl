@@ -197,44 +197,6 @@ for file in readdir(scripts_dir; join=false)
         literate_render(script_path)
     end
 end
-
-# Integration with Workflows
-```julia
-# ===== Typical Research Project Workflow =====
-# EconTools is installed as a registry package:
-# ] add EconTools
-
-using EconTools
-
-# These work from anywhere within your research project:
-literate_render("tmp/test_interpolation.jl")         # From project root
-literate_render("tmp/test_interpolation.jl")         # From any subdirectory  
-literate_render("data/analysis/notebook.jl")         # Nested directories
-literate_render("scripts/figures.jl")                # Multiple script locations
-
-# ===== Project Structure (GeneticObesitySavings example) =====
-# GeneticObesitySavings/                    ← Git repo root (detected as project root)
-# ├── .git/
-# ├── Project.toml                          ← Main project
-# ├── Manifest.toml  
-# ├── src/                                  ← Source code
-# ├── data/                                 ← May have own Project.toml (ignored)
-# │   ├── Project.toml                      ← Subproject (ignored)  
-# │   └── stylized_facts/hrs/hrs.jl
-# ├── tmp/test_interpolation.jl             ← Test scripts
-# └── scripts/analysis.jl                   ← Analysis scripts
-
-# Function finds GeneticObesitySavings/ as project root (via .git)
-# All relative paths resolve from that main directory
-```
-
-# Integration with EconTools
-After adding to EconTools, use as:
-```julia
-using EconTools
-
-# Single command to go from .jl to PDF
-literate_render("my_analysis.jl")
 ```
 """
 function literate_render(input_file::String;
